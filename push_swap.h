@@ -3,10 +3,10 @@
 /*                                                       :::      ::::::::    */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                   +:+ +:+         +:+      */
-/*   By: mabuhila <mabuhila@student.42amman.com>   #+#  +:+       +#+         */
+/*   By: mabuhila <mabuhila@student.42amman.com>   #+#  +:+       +:+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/11 11:30:46 by mabuhila         #+#    #+#              */
-/*   Updated: 2026/11/23 13:12:09 by mabuhila         ###   ########.fr       */
+/*   Updated: 2026/11/28 21:00:00 by mabuhila         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,14 +51,14 @@ double		compute_disorder(t_list *stack);
 int			get_val(t_list *node);
 int			is_sorted(t_list *stack);
 void		sort_stack(t_stacks *stacks);
+void		sort_simple(t_stacks *stacks);
+void		sort_medium(t_stacks *stacks);
+void		sort_complex(t_stacks *stacks);
+void		sort_adaptive(t_stacks *stacks);
 void		del_content(void *content);
 int			free_stacks(t_stacks *stacks, int exit_code);
 void		print_bench(t_stacks *stack);
 const char	*get_op_name(int op);
-void		swap(t_list **stack);
-void		push(t_list **src, t_list **dest);
-void		rotate(t_list **stack);
-void		reverse_rotate(t_list **stack);
 void		sa(t_stacks *s);
 void		sb(t_stacks *s);
 void		ss(t_stacks *s);
@@ -70,5 +70,10 @@ void		rr(t_stacks *s);
 void		rra(t_stacks *s);
 void		rrb(t_stacks *s);
 void		rrr(t_stacks *s);
+void		swap(t_list **stack);
+void		push(t_list **src, t_list **dest);
+void		rotate(t_list **stack);
+void		reverse_rotate(t_list **stack);
+long		ft_atol(const char *nptr);
 
 #endif

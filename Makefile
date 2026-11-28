@@ -7,7 +7,21 @@ PRINTF      = $(PRINTF_DIR)/libftprintf.a
 
 HEADERS     = push_swap.h $(PRINTF_DIR)/ft_printf.h $(PRINTF_DIR)/libft/libft.h
 
-SRCS        = push_swap.c
+SRCS        = main.c \
+              parsing.c \
+              parsing_utils.c \
+              ft_atol.c \
+              disorder.c \
+              stack_utils.c \
+              sort_simple.c \
+              sort_adaptive.c \
+              ops_primitives.c \
+              ops_swap_push.c \
+              ops_rotate.c \
+              ops_reverse_rotate.c \
+              bench.c \
+              bench_utils.c
+
 OBJS        = $(SRCS:.c=.o)
 
 all: $(NAME)

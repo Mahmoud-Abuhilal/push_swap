@@ -6,7 +6,7 @@
 /*   By: mabuhila <mabuhila@student.42amman.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 21:15:16 by mabuhila          #+#    #+#             */
-/*   Updated: 2026/11/19 21:15:16 by mabuhila         ###   ########.fr       */
+/*   Updated: 2026/11/28 21:00:00 by mabuhila         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,4 +20,14 @@ void	sort_adaptive(t_stacks *stacks)
 		sort_medium(stacks);
 	else
 		sort_complex(stacks);
+}
+
+void	sort_medium(t_stacks *stacks)
+{
+	(void)stacks;
+}
+
+void	sort_complex(t_stacks *stacks)
+{
+	(void)stacks;
 }

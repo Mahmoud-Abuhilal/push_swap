@@ -34,7 +34,7 @@ static int	append_node(t_list **stack, int num)
 	return (1);
 }
 
-static int	parse_and_append(t_list **stack, char *input)
+int	parse_and_append(t_list **stack, char *input)
 {
 	char	**split;
 	long	num;
