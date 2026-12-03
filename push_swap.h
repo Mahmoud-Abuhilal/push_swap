@@ -6,7 +6,7 @@
 /*   By: mabuhila <mabuhila@student.42amman.com>   #+#  +:+       +:+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/11 11:30:46 by mabuhila         #+#    #+#              */
-/*   Updated: 2026/11/28 21:00:00 by mabuhila         ###   ########.fr       */
+/*   Updated: 2026/12/03 15:51:35 by mabuhila         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,6 +54,7 @@ void		sort_stack(t_stacks *stacks);
 void		sort_simple(t_stacks *stacks);
 void		sort_medium(t_stacks *stacks);
 void		sort_complex(t_stacks *stacks);
+void		merge(t_stacks *stack, int block_size, int size);
 void		sort_adaptive(t_stacks *stacks);
 void		del_content(void *content);
 int			free_stacks(t_stacks *stacks, int exit_code);
