@@ -6,7 +6,7 @@
 /*   By: mabuhila <mabuhila@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 12:09:38 by mabuhila          #+#    #+#             */
-/*   Updated: 2026/12/03 14:15:01 by mabuhila         ###   ########.fr       */
+/*   Updated: 2026/12/03 18:24:10 by mabuhila         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,5 +50,7 @@ int	main(int argc, char **argv)
 	stacks.disorder = compute_disorder(stacks.a);
 	if (stacks.a && !is_sorted(stacks.a))
 		sort_stack(&stacks);
+	if (stacks.bench)
+		print_bench(&stacks);
 	return (free_stacks(&stacks, 0));
 }
