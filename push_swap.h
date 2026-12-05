@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
+/*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
-/*                                                   +:+ +:+         +:+      */
-/*   By: mabuhila <mabuhila@student.42amman.com>   #+#  +:+       +:+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/11/11 11:30:46 by mabuhila         #+#    #+#              */
-/*   Updated: 2026/12/03 17:32:50 by mabuhila         ###   ########.fr       */
+/*                                                    +:+ +:+         +:+     */
+/*   By: rabushai <rabushai@student.42amman.fr>     +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/11 11:30:46 by mabuhila          #+#    #+#             */
+/*   Updated: 2026/12/05 15:25:20 by rabushai         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,6 +50,9 @@ int			is_sorted(t_list *stack);
 double		compute_disorder(t_list *stack);
 int			get_val(t_list *node);
 int			is_sorted(t_list *stack);
+int			medium_normalize(t_list *stack);
+int			medium_max_pos(t_list *stack);
+void		medium_b_to_top(t_stacks *s, int pos);
 void		sort_stack(t_stacks *stacks);
 void		sort_simple(t_stacks *stacks);
 void		sort_medium(t_stacks *stacks);

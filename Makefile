@@ -13,9 +13,11 @@ SRCS        =main.c \
               disorder.c \
               stack_utils.c \
               sort_simple.c \
+              sort_medium.c \
               sort_adaptive.c \
               sort_complex.c \
               complex_utils.c \
+              medium_utils.c \
               ops_primitives.c \
               ops_swap_push.c \
               ops_rotate.c \
