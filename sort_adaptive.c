@@ -21,8 +21,3 @@ void	sort_adaptive(t_stacks *stacks)
 	else
 		sort_complex(stacks);
 }
-
-void	sort_medium(t_stacks *stacks)
-{
-	(void)stacks;
-}

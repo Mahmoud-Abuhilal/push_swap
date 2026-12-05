@@ -6,13 +6,13 @@
 /*   By: rabushai <rabushai@student.42amman.fr>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 14:05:27 by rabushai          #+#    #+#             */
-/*   Updated: 2026/12/05 15:42:09 by rabushai         ###   ########.fr       */
+/*   Updated: 2026/12/05 22:57:06 by mabuhila         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static int	sqrt(int n)
+static int	int_sqrt(int n)
 {
 	int	i;
 
@@ -71,6 +71,6 @@ void	sort_medium(t_stacks *s)
 	}
 	if (!medium_normalize(s->a))
 		return ;
-	push_chunks_to_b(s, sqrt(size));
+	push_chunks_to_b(s, int_sqrt(size));
 	push_back_to_a(s);
 }
