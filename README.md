@@ -81,10 +81,10 @@ $$\text{Disorder} = \frac{\text{Number of inverted pairs}}{\frac{n(n - 1)}{2}}$$
 * **Mechanism:** Repeatedly locates the smallest remaining element in Stack A, rotates it to the top via the shortest path (`ra` if `pos <= size / 2`, otherwise `rra`), and pushes it to Stack B (`pb`). Once Stack A is emptied, all elements are pushed back (`pa`) in ascending order.
 * **Justification:** Requires $O(1)$ auxiliary metadata, handles tiny stacks ($n \le 5$) and near-sorted sequences with minimal rotation overhead, and uses bidirectional rotation to cut worst-case scan moves in half.
 
-### 3. Medium Sort — Chunk-Based Partitioning ($O(n\sqrt{n})$)
+### 3. Medium Sort — Sliding-Window Chunk Partitioning ($O(n\sqrt{n})$)
 
-* **Mechanism:** Elements are rank-indexed from $0$ to $n - 1$ and divided into $\approx \sqrt{n}$ value buckets (chunks). Elements belonging to the active chunk window are pushed from Stack A to Stack B (`pb`), pre-positioning smaller values toward the bottom of Stack B (`rb`). Once all chunks reside in Stack B, elements are extracted in descending rank order back to Stack A (`pa`) using shortest-path rotations (`rb` vs. `rrb`).
-* **Justification:** Dividing the input into $\sqrt{n}$ buckets bounds both the scan distance in Stack A and the extraction search window in Stack B, yielding ~600 operations for $n = 100$ and ~5,100–5,200 operations for $n = 500$ while keeping stack movement simple and cache-friendly.
+* **Mechanism:** Elements are normalized to ranks $[0, n - 1]$ (`medium_normalize`) and partitioned using a sliding window of width $\lceil\sqrt{n}\rceil$ (`int_sqrt(size)`). As elements are scanned in Stack A, any element with `rank <= pushed` is pushed to Stack B and rotated to the bottom (`pb` + `rb`), while elements within `pushed < rank <= pushed + chunk` are pushed directly onto the top of Stack B (`pb`), incrementing `pushed` each time. Once Stack A is empty, Stack B holds a pre-ordered hourglass distribution that is extracted back to Stack A in descending rank order (`pa`) via shortest-path rotations (`rb` vs. `rrb`).
+* **Justification:** Advancing a $\lceil\sqrt{n}\rceil$-wide sliding window bounds both the scan distance in Stack A and the maximum extraction distance in Stack B to $O(\sqrt{n})$ per element, yielding ~600 operations for $n = 100$ and ~5,100–5,200 operations for $n = 500$.
 
 ### 4. Complex Sort — Bottom-Up Merge Sort ($O(n \log n)$)
 
@@ -107,4 +107,3 @@ AI tools were used strictly as a technical reference and debugging assistant dur
 
 * **Debugging & Edge-Case Analysis:** Reviewing boundary conditions in argument parsing (`INT_MIN`/`INT_MAX` overflow, duplicate detection, and flag precedence) and diagnosing compiler warnings (`-Werror=builtin-declaration-mismatch`).
 * **Algorithm Verification & Benchmarking:** Designing shell test suites to validate disorder threshold routing, verify operation-count accounting in `--bench` (`stderr` vs. `stdout` isolation), and run Valgrind memory-leak checks across all sorting modes.
-* **Documentation:** Structuring and formatting this `README.md` to meet project documentation requirements.
