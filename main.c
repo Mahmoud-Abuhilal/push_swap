@@ -6,7 +6,7 @@
 /*   By: mabuhila <mabuhila@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 12:09:38 by mabuhila          #+#    #+#             */
-/*   Updated: 2026/12/03 18:24:10 by mabuhila         ###   ########.fr       */
+/*   Updated: 2026/12/13 19:49:13 by mabuhila         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,6 +33,8 @@ long	ft_atol(const char *nptr)
 	{
 		result *= 10;
 		result += nptr[i] - 48;
+		if (result > 2147483648L)
+			return (2147483649L);
 		i++;
 	}
 	return ((result * sign));
