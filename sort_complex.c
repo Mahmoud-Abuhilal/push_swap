@@ -6,87 +6,102 @@
 /*   By: mabuhila <mabuhila@student.42amman.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 22:42:47 by mabuhila          #+#    #+#             */
-/*   Updated: 2026/12/03 17:40:49 by mabuhila         ###   ########.fr       */
+/*   Updated: 2026/12/13 14:47:26 by mabuhila         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static void	prep_chunk(t_stacks *stack, int *rem_a, int *rem_b)
-{
-	if (*rem_b == 2)
-	{
-		pb(stack);
-		pb(stack);
-		if (get_val(stack->b) > get_val(stack->b->next))
-			sb(stack);
-	}
-	else if (*rem_b == 1)
-		pb(stack);
-	if (*rem_a == 2 && get_val(stack->a) > get_val(stack->a->next))
-		sa(stack);
-}
+static void	qsort_b(t_stacks *s, int len, int min_rank);
 
-static void	pre_sort(t_stacks *stack, int size)
+static void	rewind_stack(t_stacks *s, int count, int is_a)
 {
-	int	i;
-	int	rem;
-	int	rem_a;
-	int	rem_b;
-
-	i = 0;
-	while (i < size)
+	if (is_a && count == (int)ft_lstsize(s->a))
+		return ;
+	if (!is_a && count == (int)ft_lstsize(s->b))
+		return ;
+	while (count-- > 0)
 	{
-		rem = size - i;
-		if (rem > 4)
-			rem = 4;
-		rem_b = rem / 2;
-		rem_a = rem - rem_b;
-		prep_chunk(stack, &rem_a, &rem_b);
-		while (rem_a > 0 || rem_b > 0)
-			get_min(stack, &rem_a, &rem_b);
-		i += rem;
+		if (is_a)
+			rra(s);
+		else
+			rrb(s);
 	}
 }
 
-static void	split_runs(t_stacks *stack, int block_size, int size)
+static void	qsort_a(t_stacks *s, int len, int min_rank)
 {
-	int	i;
-	int	j;
+	int	pivot;
+	int	pushed;
+	int	rotated;
 
-	i = 0;
-	while (i < size)
+	if (len <= 1 || complex_is_sorted_n(s->a, len, 1))
+		return ;
+	if (len == 2)
+		return (sa(s));
+	if (len == 3)
+		return (complex_sort_three_a(s));
+	pivot = min_rank + (len / 2);
+	pushed = 0;
+	rotated = 0;
+	while (pushed + rotated < len)
 	{
-		j = 0;
-		while (j < block_size && i < size)
-		{
-			ra(stack);
-			j++;
-			i++;
-		}
-		j = 0;
-		while (j < block_size && i < size)
-		{
-			pb(stack);
-			rb(stack);
-			j++;
-			i++;
-		}
+		if (get_val(s->a) < pivot && ++pushed)
+			pb(s);
+		else if (++rotated)
+			ra(s);
+	}
+	rewind_stack(s, rotated, 1);
+	qsort_a(s, rotated, pivot);
+	qsort_b(s, pushed, min_rank);
+}
+
+static void	qsort_b_base(t_stacks *s, int len)
+{
+	if (len == 1)
+		return (pa(s));
+	if (len == 2)
+	{
+		if (get_val(s->b) < get_val(s->b->next))
+			sb(s);
+		pa(s);
+		pa(s);
 	}
 }
 
-void	sort_complex(t_stacks *stack)
+static void	qsort_b(t_stacks *s, int len, int min_rank)
 {
-	int	n;
-	int	block_size;
+	int	pivot;
+	int	pushed;
+	int	rotated;
 
-	n = ft_lstsize(stack->a);
-	pre_sort(stack, n);
-	block_size = 4;
-	while (block_size < n)
+	if (len <= 2)
+		return (qsort_b_base(s, len));
+	pivot = min_rank + (len / 2);
+	pushed = 0;
+	rotated = 0;
+	while (pushed + rotated < len)
 	{
-		split_runs(stack, block_size, n);
-		merge(stack, block_size, n);
-		block_size *= 2;
+		if (get_val(s->b) >= pivot && ++pushed)
+			pa(s);
+		else if (++rotated)
+			rb(s);
 	}
+	rewind_stack(s, rotated, 0);
+	qsort_a(s, pushed, pivot);
+	qsort_b(s, rotated, min_rank);
+}
+
+void	sort_complex(t_stacks *s)
+{
+	int	size;
+
+	if (is_sorted(s->a))
+		return ;
+	size = (int)ft_lstsize(s->a);
+	if (size == 2)
+		return (sa(s));
+	if (!complex_normalize(s->a))
+		return ;
+	qsort_a(s, size, 0);
 }

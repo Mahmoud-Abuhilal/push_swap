@@ -6,7 +6,7 @@
 /*   By: rabushai <rabushai@student.42amman.fr>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 11:30:46 by mabuhila          #+#    #+#             */
-/*   Updated: 2026/12/05 15:25:20 by rabushai         ###   ########.fr       */
+/*   Updated: 2026/12/13 14:49:35 by mabuhila         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,8 +57,9 @@ void		sort_stack(t_stacks *stacks);
 void		sort_simple(t_stacks *stacks);
 void		sort_medium(t_stacks *stacks);
 void		sort_complex(t_stacks *stacks);
-void		merge(t_stacks *stack, int block_size, int size);
-void		get_min(t_stacks *stack, int *rem_a, int *rem_b);
+int			complex_normalize(t_list *a);
+void		complex_sort_three_a(t_stacks *s);
+int			complex_is_sorted_n(t_list *stack, int len, int ascending);
 void		sort_adaptive(t_stacks *stacks);
 void		del_content(void *content);
 int			free_stacks(t_stacks *stacks, int exit_code);

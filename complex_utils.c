@@ -12,56 +12,86 @@
 
 #include "push_swap.h"
 
-void	get_min(t_stacks *stack, int *rem_a, int *rem_b)
+static int	get_rank(t_list *a, int val)
 {
-	if (!*rem_a)
+	int	rank;
+
+	rank = 0;
+	while (a)
 	{
-		pa(stack);
-		ra(stack);
-		(*rem_b)--;
+		if (get_val(a) < val)
+			rank++;
+		a = a->next;
 	}
-	else if (!*rem_b)
-	{
-		ra(stack);
-		(*rem_a)--;
-	}
-	else if (get_val(stack->a) < get_val(stack->b))
-	{
-		ra(stack);
-		(*rem_a)--;
-	}
-	else
-	{
-		pa(stack);
-		ra(stack);
-		(*rem_b)--;
-	}
+	return (rank);
 }
 
-static void	calculate_rem(int rem, int *rem_a, int *rem_b, int block_size)
+int	complex_normalize(t_list *a)
 {
-	*rem_a = block_size;
-	if (rem < block_size)
-		*rem_a = rem;
-	*rem_b = rem - *rem_a;
-	if (*rem_b > block_size)
-		*rem_b = block_size;
+	t_list	*cur;
+	int		*ranks;
+	int		i;
+
+	ranks = malloc(sizeof(int) * ft_lstsize(a));
+	if (!ranks)
+		return (0);
+	cur = a;
+	i = 0;
+	while (cur)
+	{
+		ranks[i++] = get_rank(a, get_val(cur));
+		cur = cur->next;
+	}
+	cur = a;
+	i = 0;
+	while (cur)
+	{
+		cur->content = (void *)(long)ranks[i++];
+		cur = cur->next;
+	}
+	free(ranks);
+	return (1);
 }
 
-void	merge(t_stacks *stack, int block_size, int size)
+void	complex_sort_three_a(t_stacks *s)
+{
+	int	a;
+	int	b;
+	int	c;
+
+	a = get_val(s->a);
+	b = get_val(s->a->next);
+	c = get_val(s->a->next->next);
+	if (a > b && a > c)
+	{
+		sa(s);
+		ra(s);
+		sa(s);
+		rra(s);
+	}
+	else if (b > a && b > c)
+	{
+		ra(s);
+		sa(s);
+		rra(s);
+	}
+	if (get_val(s->a) > get_val(s->a->next))
+		sa(s);
+}
+
+int	complex_is_sorted_n(t_list *stack, int len, int ascending)
 {
 	int	i;
-	int	rem_a;
-	int	rem_b;
 
 	i = 0;
-	while (i < size)
+	while (stack && stack->next && i < len - 1)
 	{
-		calculate_rem(size - i, &rem_a, &rem_b, block_size);
-		while (rem_a > 0 || rem_b > 0)
-		{
-			get_min(stack, &rem_a, &rem_b);
-		}
-		i += (block_size * 2);
+		if (ascending && get_val(stack) > get_val(stack->next))
+			return (0);
+		if (!ascending && get_val(stack) < get_val(stack->next))
+			return (0);
+		stack = stack->next;
+		i++;
 	}
+	return (1);
 }
