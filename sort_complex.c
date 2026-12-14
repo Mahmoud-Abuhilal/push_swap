@@ -16,9 +16,9 @@ static void	qsort_b(t_stacks *s, int len, int min_rank);
 
 static void	rewind_stack(t_stacks *s, int count, int is_a)
 {
-	if (is_a && count == (int)ft_lstsize(s->a))
+	if (is_a && count == ft_lstsize(s->a))
 		return ;
-	if (!is_a && count == (int)ft_lstsize(s->b))
+	if (!is_a && count == ft_lstsize(s->b))
 		return ;
 	while (count-- > 0)
 	{

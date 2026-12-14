@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   disorder.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mabuhila <mabuhila@student.42amman.com>    #+#  +:+       +#+        */
+/*   By: mabuhila <mabuhila@student.42amman.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026-11-18 18:46:34 by mabuhila          #+#    #+#             */
-/*   Updated: 2026-11-18 18:46:34 by mabuhila         ###   ########.fr       */
+/*   Created: 2026/12/14 14:00:10 by mabuhila          #+#    #+#             */
+/*   Updated: 2026/12/14 14:00:10 by mabuhila         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ double	compute_disorder(t_list *stack)
 		temp = current->next;
 		while (temp)
 		{
-			if ((int)(intptr_t)current->content > (int)(intptr_t)temp->content)
+			if (get_val(current) > get_val(temp))
 				mistakes++;
 			pairs++;
 			temp = temp->next;
