@@ -6,7 +6,7 @@
 /*   By: rabushai <rabushai@student.42amman.fr>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 11:30:46 by mabuhila          #+#    #+#             */
-/*   Updated: 2026/12/13 14:49:35 by mabuhila         ###   ########.fr       */
+/*   Updated: 2026/12/16 16:13:48 by mabuhila         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,7 +64,7 @@ void		sort_adaptive(t_stacks *stacks);
 void		del_content(void *content);
 int			free_stacks(t_stacks *stacks, int exit_code);
 void		print_bench(t_stacks *stack);
-const char	*get_op_name(int op);
+char		*get_op_name(int op);
 void		sa(t_stacks *s);
 void		sb(t_stacks *s);
 void		ss(t_stacks *s);

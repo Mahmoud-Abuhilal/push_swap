@@ -12,7 +12,7 @@
 
 #include "push_swap.h"
 
-const char	*get_op_name(int op)
+char	*get_op_name(int op)
 {
 	if (op == 0)
 		return ("sa:  ");

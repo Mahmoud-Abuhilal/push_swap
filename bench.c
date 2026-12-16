@@ -6,7 +6,7 @@
 /*   By: mabuhila <mabuhila@student.42amman.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 17:21:49 by mabuhila          #+#    #+#             */
-/*   Updated: 2026/11/19 17:21:49 by mabuhila         ###   ########.fr       */
+/*   Updated: 2026/12/16 16:06:24 by mabuhila         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,7 +47,7 @@ static char	*get_disorder(double disorder)
 	char	*dec_part;
 	char	*tmp;
 
-	int_part = (int)(disorder * 10000 + 0.5);
+	int_part = (int)(disorder * 10000);
 	full = ft_itoa(int_part / 100);
 	dec_part = ft_itoa(int_part % 100);
 	if (dec_part && int_part % 100 < 10)
@@ -79,7 +79,7 @@ static void	print_ops(t_stacks *stack, int start, int end)
 	ft_putstr_fd("[bench] ", 2);
 	while (start <= end)
 	{
-		ft_putstr_fd((char *)get_op_name(start), 2);
+		ft_putstr_fd(get_op_name(start), 2);
 		ft_putnbr_fd(stack->ops[start], 2);
 		if (start < end)
 			ft_putstr_fd("  ", 2);
