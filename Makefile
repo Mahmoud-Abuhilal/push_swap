@@ -2,12 +2,12 @@ NAME        = push_swap
 CC          = cc
 CFLAGS      = -Wall -Wextra -Werror
 
-PRINTF_DIR  = ft_printf
-PRINTF      = $(PRINTF_DIR)/libftprintf.a
+LIBFT_DIR   = libft
+LIBFT       = $(LIBFT_DIR)/libft.a
 
-HEADERS     = push_swap.h $(PRINTF_DIR)/ft_printf.h $(PRINTF_DIR)/libft/libft.h
+HEADERS     = push_swap.h $(LIBFT_DIR)/libft.h
 
-SRCS        =main.c \
+SRCS        = main.c \
               parsing.c \
               parsing_utils.c \
               disorder.c \
@@ -28,21 +28,21 @@ OBJS        = $(SRCS:.c=.o)
 
 all: $(NAME)
 
-$(PRINTF):
-	make -C $(PRINTF_DIR)
+$(LIBFT):
+	make -C $(LIBFT_DIR)
 
-$(NAME): $(OBJS) $(PRINTF)
-	$(CC) $(CFLAGS) $(OBJS) $(PRINTF) -o $(NAME)
+$(NAME): $(OBJS) $(LIBFT)
+	$(CC) $(CFLAGS) $(OBJS) $(LIBFT) -o $(NAME)
 
 %.o: %.c $(HEADERS)
 	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
-	make -C $(PRINTF_DIR) clean
+	make -C $(LIBFT_DIR) clean
 	rm -f $(OBJS)
 
 fclean: clean
-	make -C $(PRINTF_DIR) fclean
+	make -C $(LIBFT_DIR) fclean
 	rm -f $(NAME)
 
 re: fclean all
